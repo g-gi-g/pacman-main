@@ -99,7 +99,7 @@ class Game:
                                     x=0, y=self.map.size * tile_size - 18,
                                     anchor_x='left', anchor_y='top')
         
-        difficulty = pyglet.text.Label(f"Difficulty: {self.difficulty}",
+        '''difficulty = pyglet.text.Label(f"Difficulty: {self.difficulty}",
                                     font_name='Arial',
                                     font_size=10,
                                     x=0, y=self.map.size * tile_size - 36,
@@ -111,26 +111,25 @@ class Game:
                                     font_size=10,
                                     x=self.map.size * tile_size, y=self.map.size * tile_size - 18 * (ghost.n + 1),
                                     anchor_x='right', anchor_y='top')
-            ghost_state.draw()
+            ghost_state.draw()'''
         
 
         score.draw()
         lives.draw()
         pacman_state_type.draw()
-        difficulty.draw()
+        #difficulty.draw()
 
     def update(self, dt):
         if not self.is_updating:
             return
         
         if self.frame % (60 // (self.difficulty * 2)) == 0:
-            for i, ghost in enumerate(self.ghosts):
-                ghost.move(self.map)
-                self.map.ghosts_positions[i] = (ghost.x, ghost.y)
+            for ghost in self.ghosts:
+                ghost.move(self.map, self.ghosts, self.pacman)
+                self.map.ghosts_positions[ghost.n] = (ghost.x, ghost.y)
                 if ghost.did_catch_pacman:
                     self.pacman.die()
                     ghost.did_catch_pacman = False
-                    return
 
         if self.frame % (60 // 12) == 0:
             self.pacman.move(self.map)
